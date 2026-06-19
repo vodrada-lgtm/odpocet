@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zahradní párty – Školní 650+651</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f5f4f0;
+      color: #1a1a1a;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 3rem 2rem;
+      text-align: center;
+      max-width: 520px;
+      width: 100%;
+      box-shadow: 0 2px 24px rgba(0,0,0,0.07);
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 2.4rem;
+      font-weight: 400;
+      color: #1a1a1a;
+      margin-bottom: 0.4rem;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      color: #888;
+      margin-bottom: 2.5rem;
+    }
+
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+
+    .time-card {
+      background: #f5f4f0;
+      border-radius: 14px;
+      padding: 1.25rem 1rem;
+      min-width: 90px;
+      flex: 1 1 80px;
+      max-width: 110px;
+    }
+
+    .time-num {
+      display: block;
+      font-size: 2.8rem;
+      font-weight: 500;
+      color: #1a1a1a;
+      line-height: 1;
+    }
+
+    .time-label {
+      display: block;
+      font-size: 0.7rem;
+      color: #aaa;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 6px;
+    }
+
+    .date-info {
+      font-size: 0.9rem;
+      color: #aaa;
+    }
+
+    .done-msg {
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: #1a1a1a;
+      margin-bottom: 1rem;
+      display: none;
+    }
+
+    @media (max-width: 400px) {
+      h1 { font-size: 1.8rem; }
+      .time-num { font-size: 2.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Zahradní párty</h1>
+    <p class="subtitle">přátel ze Školní 650+651</p>
+
+    <div class="countdown" id="countdown">
+      <div class="time-card"><span class="time-num" id="days">--</span><span class="time-label">dní</span></div>
+      <div class="time-card"><span class="time-num" id="hours">--</span><span class="time-label">hodin</span></div>
+      <div class="time-card"><span class="time-num" id="minutes">--</span><span class="time-label">minut</span></div>
+      <div class="time-card"><span class="time-num" id="seconds">--</span><span class="time-label">sekund</span></div>
+    </div>
+
+    <p class="done-msg" id="done-msg">🎉 Párty právě začíná!</p>
+
+    <p class="date-info">19. června 2026, 16:00</p>
+  </div>
+
+  <script>
+    const target = new Date('2026-06-19T16:00:00');
+
+    function pad(n) { return String(Math.floor(n)).padStart(2, '0'); }
+
+    function tick() {
+      const diff = target - new Date();
+      if (diff <= 0) {
+        document.getElementById('countdown').style.display = 'none';
+        document.getElementById('done-msg').style.display = 'block';
+        return;
+      }
+      document.getElementById('days').textContent    = pad(diff / 86400000);
+      document.getElementById('hours').textContent   = pad((diff % 86400000) / 3600000);
+      document.getElementById('minutes').textContent = pad((diff % 3600000) / 60000);
+      document.getElementById('seconds').textContent = pad((diff % 60000) / 1000);
+    }
+
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>
